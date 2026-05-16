@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="book-icon.png" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - PageTurn</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 100%);
+            display: flex;
+            flex-direction: column;
+        }
+        .login-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+        }
+        .login-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 24px;
+            padding: 50px 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            animation: fadeInUp 0.8s ease-out;
+            text-align: center;
+        }
+        .login-card .login-icon {
+            font-size: 56px;
+            margin-bottom: 10px;
+        }
+        .login-card h2 {
+            font-size: 30px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        .login-card .login-subtitle {
+            font-size: 16px;
+            color: #64748b;
+            margin-bottom: 35px;
+            font-weight: 500;
+        }
+        .login-field {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 18px;
+            background-color: #f8fafc;
+            color: #1e293b;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        .login-field:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background-color: #e0f2fe;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        .login-field::placeholder {
+            color: #94a3b8;
+        }
+        .login-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+        .login-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
+        }
+        .login-submit:active {
+            transform: translateY(0);
+        }
+        .login-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 28px 0;
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .login-divider::before,
+        .login-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e2e8f0;
+        }
+        .login-footer-text {
+            font-size: 14px;
+            color: #64748b;
+            margin-top: 24px;
+            font-weight: 500;
+        }
+        .login-footer-text a {
+            color: #3b82f6;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+        .login-footer-text a:hover {
+            color: #2563eb;
+        }
+        .login-error {
+            color: #dc2626;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 12px;
+            display: none;
+        }
+        .login-success {
+            color: #16a34a;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 12px;
+            display: none;
+        }
+    </style>
+</head>
+<body class="login-page">
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <a href="index.html"><h1 class="logo">📚 PageTurn</h1></a>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#categories">Categories</a></li>
+            <li><a href="index.html#books">Books</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="cart-area">
+            <a href="cart.html">🛒 Cart</a>
+            <a href="login.html" class="login-link" id="loginBtn">👤 Login</a>
+        </div>
+    </div>
+
+    <!-- Signup Form -->
+    <div class="login-wrapper">
+        <div class="login-card">
+            <div class="login-icon">✨</div>
+            <h2>Create an Account</h2>
+            <p class="login-subtitle">Join PageTurn today</p>
+
+            <form onsubmit="event.preventDefault(); handleSignup();">
+                <input type="text" id="signupUsername" class="login-field" placeholder="Username" />
+                <input type="email" id="signupEmail" class="login-field" placeholder="Email Address" />
+                <input type="password" id="signupPassword" class="login-field" placeholder="Password" />
+                <input type="password" id="signupConfirmPassword" class="login-field" placeholder="Confirm Password" />
+
+                <button type="submit" class="login-submit">Sign Up</button>
+            </form>
+
+            <p id="signupError" class="login-error">❌ Please fill all fields correctly.</p>
+            <p id="signupSuccess" class="login-success">✅ Account created! Redirecting...</p>
+
+            <div class="login-divider">or</div>
+
+            <p class="login-footer-text">
+                Already have an account? <a href="login.html">Log in</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function checkLoginState() {
+            let loginBtn = document.getElementById('loginBtn');
+            if (sessionStorage.getItem('loggedIn') === 'true') {
+                let username = sessionStorage.getItem('user');
+                loginBtn.href = '#';
+                loginBtn.innerHTML = '👤 ' + username;
+                loginBtn.onclick = function(e) {
+                    e.preventDefault();
+                    let dropdown = document.getElementById('profileDropdown');
+                    if (dropdown.style.display === 'block') {
+                        dropdown.style.display = 'none';
+                    } else {
+                        dropdown.style.display = 'block';
+                    }
+                };
+
+                if (!document.getElementById('profileDropdown')) {
+                    let dropdown = document.createElement('div');
+                    dropdown.id = 'profileDropdown';
+                    dropdown.style.cssText = 'display:none; position:absolute; top:60px; right:0; background:white; border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,0.12); padding:20px; min-width:220px; z-index:1000; text-align:left; animation:fadeInUp 0.3s ease-out;';
+                    dropdown.innerHTML = '<p style="font-size:14px; color:#64748b; margin-bottom:8px; font-weight:600;">Signed in as</p>'
+                        + '<p style="font-size:18px; font-weight:800; color:#0f172a; margin-bottom:16px;">👤 ' + username + '</p>'
+                        + '<hr style="border:0; height:1px; background:#f1f5f9; margin-bottom:12px;">'
+                        + '<a href="index.html" style="display:block; padding:10px 12px; color:#475569; font-size:14px; font-weight:600; border-radius:8px; transition:all 0.2s ease; margin-bottom:4px;" onmouseover="this.style.backgroundColor=\'#f1f5f9\'; this.style.color=\'#3b82f6\';" onmouseout="this.style.backgroundColor=\'transparent\'; this.style.color=\'#475569\';">🏠 Home</a>'
+                        + '<a href="cart.html" style="display:block; padding:10px 12px; color:#475569; font-size:14px; font-weight:600; border-radius:8px; transition:all 0.2s ease; margin-bottom:4px;" onmouseover="this.style.backgroundColor=\'#f1f5f9\'; this.style.color=\'#3b82f6\';" onmouseout="this.style.backgroundColor=\'transparent\'; this.style.color=\'#475569\';">🛒 My Cart</a>'
+                        + '<a href="#" onclick="logoutUser(); return false;" style="display:block; padding:10px 12px; color:#dc2626; font-size:14px; font-weight:600; border-radius:8px; transition:all 0.2s ease;" onmouseover="this.style.backgroundColor=\'#fef2f2\';" onmouseout="this.style.backgroundColor=\'transparent\';">🚪 Log Out</a>';
+                    loginBtn.parentElement.style.position = 'relative';
+                    loginBtn.parentElement.appendChild(dropdown);
+
+                    document.addEventListener('click', function(e) {
+                        if (!loginBtn.contains(e.target) && !dropdown.contains(e.target)) {
+                            dropdown.style.display = 'none';
+                        }
+                    });
+                }
+            }
+        }
+
+        function logoutUser() {
+            sessionStorage.removeItem('loggedIn');
+            sessionStorage.removeItem('user');
+            window.location.reload();
+        }
+
+        if (sessionStorage.getItem('loggedIn') === 'true') {
+            checkLoginState();
+            let card = document.querySelector('.login-card');
+            let username = sessionStorage.getItem('user');
+            card.innerHTML = '<div class="login-icon">✅</div>'
+                + '<h2>You are already signed in!</h2>'
+                + '<p class="login-subtitle">Logged in as <strong>' + username + '</strong></p>'
+                + '<a href="index.html" class="login-submit" style="display:inline-block; text-decoration:none; text-align:center; margin-top:15px;">🏠 Go to Home</a>'
+                + '<br><br>'
+                + '<a href="#" onclick="logoutUser(); return false;" style="color:#dc2626; font-weight:700; font-size:15px;">🚪 Log Out</a>';
+        }
+
+        function handleSignup() {
+            let user = document.getElementById('signupUsername').value;
+            let email = document.getElementById('signupEmail').value;
+            let pass = document.getElementById('signupPassword').value;
+            let confirmPass = document.getElementById('signupConfirmPassword').value;
+
+            document.getElementById('signupError').style.display = 'none';
+            document.getElementById('signupSuccess').style.display = 'none';
+
+            if (user === '' || email === '' || pass === '' || confirmPass === '') {
+                document.getElementById('signupError').innerText = '❌ Please fill out all fields.';
+                document.getElementById('signupError').style.display = 'block';
+                return;
+            }
+
+            if (pass !== confirmPass) {
+                document.getElementById('signupError').innerText = '❌ Passwords do not match.';
+                document.getElementById('signupError').style.display = 'block';
+                return;
+            }
+
+            // Save user to localStorage (simple version)
+            localStorage.setItem('registeredUser', user);
+            localStorage.setItem('registeredPassword', pass);
+
+            sessionStorage.setItem('loggedIn', 'true');
+            sessionStorage.setItem('user', user);
+
+            document.getElementById('signupSuccess').style.display = 'block';
+            document.getElementById('signupSuccess').innerText = '✅ Account created successfully! Redirecting...';
+
+            checkLoginState();
+
+            setTimeout(function() {
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

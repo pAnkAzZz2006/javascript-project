@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="book-icon.png" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policies & Privacy - PageTurn</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .policy-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.02);
+            animation: fadeInUp 0.6s ease-out;
+        }
+        .policy-section {
+            margin-bottom: 40px;
+        }
+        .policy-section h3 {
+            color: #0f172a;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+        .policy-section p {
+            color: #475569;
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        .policy-section ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            color: #475569;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+   
+    <div class="navbar">
+        <a href="index.html"><h1 class="logo">📚 PageTurn</h1></a>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#categories">Categories</a></li>
+            <li><a href="index.html#books">Books</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="cart-area">
+            <a href="cart.html">🛒 Cart</a>
+            <a href="login.html" class="login-link" id="loginBtn">👤 Login</a>
+        </div>
+    </div>
+
+     <div class="section" style="padding-top: 120px; padding-bottom: 20px; text-align: center; background: #f8fafc;">
+          <h2 class="section-heading">Policies & Privacy</h2>
+        <p style="color: #64748b; font-size: 16px; margin-top: 15px;">Everything you need to know about shopping with PageTurn.</p>
+     </div>
+
+    <!-- Policy Content -->
+    <div class="section" style="padding-top: 0;">
+     <div class="policy-container">
+            
+            <div class="policy-section" id="privacy">
+                <h3>🔒 Privacy Policy</h3>
+                <p>At PageTurn, we take your privacy seriously. We only collect the information necessary to process your orders and improve your shopping experience. This includes your name, email address, and shipping details.</p>
+                <p>We do not sell, rent, or share your personal information with third parties for their marketing purposes without your explicit consent. Your data is encrypted and securely stored on our servers.</p>
+                                 </div>
+
+            <div class="policy-section" id="delivery">
+             <h3>🚚 Delivery Policy</h3>
+                <p>We strive to get your favorite books to your doorstep as quickly as possible!</p>
+                <ul>
+                <li><strong>Standard Delivery:</strong> 3-5 business days. Free for orders above Rs. 500.</li>
+                    <li><strong>Express Delivery:</strong> 1-2 business days. Flat rate of Rs. 99 applies.</li>
+                 <li>All orders are processed within 24 hours. You will receive a tracking link via email once your package is dispatched.</li>
+                </ul>
+                <p>Please note that delivery times may vary slightly during public holidays or extreme weather conditions.</p>
+         </div>
+
+            <div class="policy-section" id="returns">
+            <h3>📦 Returns & Refunds</h3>
+                <p>We want you to be completely satisfied with your purchase. If you receive a damaged book or the wrong title, we offer a hassle-free return policy.</p>
+            <ul>
+                    <li>You have <strong>7 days</strong> from the date of delivery to initiate a return.</li>
+                <li>The book must be in its original, unread condition with no missing pages or spine damage.</li>
+                    <li>Refunds are processed to the original payment method within 5-7 business days after we receive the returned item.</li>
+                                 </ul>
+             </div>
+
+             </div>
+    </div>
+
+    <div class="section footer" style="background-color: #0f172a; color: white;">
+        <hr style="border-color: #444; margin: 20px 0;">
+        <p style="text-align:center; color:#888; font-size:13px;">© 2026 PageTurn. All rights reserved. Made with ❤️ by The Syntax Squad</p>
+    </div>
+
+    <script>
+     
+        function checkLoginState() {
+            let loginBtn = document.getElementById('loginBtn');
+            if (sessionStorage.getItem('loggedIn') === 'true') {
+                let username = sessionStorage.getItem('user');
+                loginBtn.href = '#';
+                loginBtn.innerHTML = '👤 ' + username;
+                loginBtn.onclick = function(e) {
+                    e.preventDefault();
+                    let dropdown = document.getElementById('profileDropdown');
+                    if (dropdown.style.display === 'block') {
+                        dropdown.style.display = 'none';
+                    } else {
+                        dropdown.style.display = 'block';
+                    }
+                };
+
+                if (!document.getElementById('profileDropdown')) {
+                    let dropdown = document.createElement('div');
+                    dropdown.id = 'profileDropdown';
+                    dropdown.style.cssText = 'display:none; position:absolute; top:60px; right:0; background:white; border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,0.12); padding:20px; min-width:220px; z-index:1000; text-align:left; animation:fadeInUp 0.3s ease-out;';
+                    dropdown.innerHTML = '<p style="font-size:14px; color:#64748b; margin-bottom:8px; font-weight:600;">Signed in as</p>'
+                        + '<p style="font-size:18px; font-weight:800; color:#0f172a; margin-bottom:16px;">👤 ' + username + '</p>'
+                        + '<hr style="border:0; height:1px; background:#f1f5f9; margin-bottom:12px;">'
+                        + '<a href="index.html" style="display:block; padding:10px 12px; color:#475569; font-size:14px; font-weight:600; border-radius:8px; transition:all 0.2s ease; margin-bottom:4px;" onmouseover="this.style.backgroundColor=\'#f1f5f9\'; this.style.color=\'#3b82f6\';" onmouseout="this.style.backgroundColor=\'transparent\'; this.style.color=\'#475569\';">🏠 Home</a>'
+                        + '<a href="cart.html" style="display:block; padding:10px 12px; color:#475569; font-size:14px; font-weight:600; border-radius:8px; transition:all 0.2s ease; margin-bottom:4px;" onmouseover="this.style.backgroundColor=\'#f1f5f9\'; this.style.color=\'#3b82f6\';" onmouseout="this.style.backgroundColor=\'transparent\'; this.style.color=\'#475569\';">🛒 My Cart</a>'
+                        + '<a href="#" onclick="logoutUser(); return false;" style="display:block; padding:10px 12px; color:#dc2626; font-size:14px; font-weight:600; border-radius:8px; transition:all 0.2s ease;" onmouseover="this.style.backgroundColor=\'#fef2f2\';" onmouseout="this.style.backgroundColor=\'transparent\';">🚪 Log Out</a>';
+                    loginBtn.parentElement.style.position = 'relative';
+                    loginBtn.parentElement.appendChild(dropdown);
+
+                    document.addEventListener('click', function(e) {
+                        if (!loginBtn.contains(e.target) && !dropdown.contains(e.target)) {
+                            dropdown.style.display = 'none';
+                        }
+                    });
+                }
+            }
+        }
+
+        function logoutUser() {
+            sessionStorage.removeItem('loggedIn');
+            sessionStorage.removeItem('user');
+            window.location.reload();
+        }
+
+        document.addEventListener('DOMContentLoaded', checkLoginState);
+    </script>
+</body>
+</html>

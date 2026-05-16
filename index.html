@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" href="book-icon.png" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PageTurn - Your Online Bookstore</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+        <a href="#home">
+            <h1 class="logo">📚 PageTurn</h1>
+        </a>
+        <ul class="nav-menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#books">Books</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="cart-area">
+            <a href="cart.html">🛒 Cart <span id="cartCount">(0)</span></a>
+            <a href="login.html" class="login-link" id="loginBtn">👤 Login</a>
+        </div>
+    </div>
+
+    <div class="hero-section" id="home">
+        <h2>Welcome to PageTurn!</h2>
+        <p>Find your favourite books at the best prices. We have books for everyone!</p>
+        <br>
+        <a href="#books" class="hero-btn">Browse Books</a>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="#categories" class="hero-btn2">See Categories</a>
+        <br><br>
+        <p class="hero-delivery">Free delivery on orders above Rs.500</p>
+    </div>
+
+
+    <div class="stats-bar">
+        <div class="stat-item animate-on-scroll">
+            <h3>5000+</h3>
+            <p>Books Available</p>
+        </div>
+
+        <div class="stat-item animate-on-scroll">
+            <h3>200+</h3>
+            <p>Authors</p>
+        </div>
+        <div class="stat-item animate-on-scroll">
+            <h3>12</h3>
+            <p>Categories</p>
+        </div>
+        <div class="stat-item animate-on-scroll">
+            <h3>10,000+</h3>
+            <p>Happy Customers</p>
+        </div>
+    </div>
+
+    <div class="section" id="categories">
+        <h2 class="section-heading">Browse by Category</h2>
+        <br>
+        <div class="categories-container">
+            <div class="cat-box animate-on-scroll" onclick="filterBooks('Fiction'); window.location.href='#books';">
+                <div class="cat-emoji">📕</div>
+                <h3>Fiction</h3>
+                <p>Novels, stories & more</p>
+                <span class="cat-badge">2 books</span>
+            </div>
+            <div class="cat-box animate-on-scroll" onclick="filterBooks('Science'); window.location.href='#books';">
+                <div class="cat-emoji">🔬</div>
+                <h3>Science</h3>
+                <p>Physics, Biology & more</p>
+                <span class="cat-badge">1 book</span>
+            </div>
+            <div class="cat-box animate-on-scroll" onclick="filterBooks('Technology'); window.location.href='#books';">
+                <div class="cat-emoji">💻</div>
+                <h3>Technology</h3>
+                <p>Programming, AI & more</p>
+                <span class="cat-badge">1 book</span>
+            </div>
+            <div class="cat-box animate-on-scroll" onclick="filterBooks('History'); window.location.href='#books';">
+                <div class="cat-emoji">🏛️</div>
+                <h3>History</h3>
+                <p>Wars, civilizations & more</p>
+                <span class="cat-badge">1 book</span>
+            </div>
+            <div class="cat-box animate-on-scroll" onclick="filterBooks('Self Help'); window.location.href='#books';">
+                <div class="cat-emoji">🌱</div>
+                <h3>Self Help</h3>
+                <p>Motivation & growth</p>
+                <span class="cat-badge">1 book</span>
+            </div>
+            <div class="cat-box animate-on-scroll" onclick="filterBooks('Children'); window.location.href='#books';">
+                <div class="cat-emoji">🧸</div>
+                <h3>Children</h3>
+                <p>Kids books & fairy tales</p>
+                <span class="cat-badge">0 books</span>
+            </div>
+        </div>
+    </div>
+
+    <hr style="margin: 15px; border-color: #ddd;">
+
+    <div class="section" id="books">
+        <h2 class="section-heading">Our Popular Books</h2>
+        <br>
+
+        <div style="text-align: center; margin-bottom: 30px;">
+            <input type="text" id="searchInput" class="simple-search" placeholder="Search by book name..."
+                onkeyup="searchBooks()">
+        </div>
+
+        <div class="filter-btns" id="filterButtons">
+            <button id="btn-all" class="filter-btn active-filter" onclick="filterBooks('All', this)">All Books</button>
+            <button id="btn-fiction" class="filter-btn" onclick="filterBooks('Fiction', this)">Fiction</button>
+            <button id="btn-science" class="filter-btn" onclick="filterBooks('Science', this)">Science</button>
+            <button id="btn-technology" class="filter-btn" onclick="filterBooks('Technology', this)">Technology</button>
+            <button id="btn-selfhelp" class="filter-btn" onclick="filterBooks('Self Help', this)">Self Help</button>
+        </div>
+
+        <div class="books-container">
+            <!-- Book 1 -->
+            <div class="book-card animate-on-scroll" data-category="Fiction">
+                <div class="book-img"
+                    style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display:flex; align-items:center; justify-content:center; flex-direction:column;">
+                    <span style="font-size:48px;">📖</span>
+                    <span
+                        style="color:white; font-weight:800; font-size:16px; margin-top:10px; text-align:center; padding:0 15px;">The
+                        Midnight Library</span>
+                </div>
+                <div class="book-details">
+                    <span class="book-tag">Fiction</span>
+                    <h3 class="book-name">The Midnight Library</h3>
+                    <p class="book-writer">by Matt Haig</p>
+                    <div class="star-rating">
+                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                            class="star">★</span><span class="star-half">★</span>
+                        <span class="rating-text">4.5/5</span>
+                    </div>
+                    <p class="book-info">Between life and death there is a library with books of all the lives you could
+                        have lived.</p>
+                    <div class="book-bottom">
+                        <span class="price">Rs. 399</span>
+                        <span id="stock-1" class="stock-info">Stock: 14 left</span>
+                    </div>
+                    <button id="btn-1" class="add-btn" onclick="addToCart(1)">+ Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 2 -->
+            <div class="book-card animate-on-scroll" data-category="Science">
+                <div class="book-img"
+                    style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display:flex; align-items:center; justify-content:center; flex-direction:column;">
+                    <span style="font-size:48px;">⚛️</span>
+                    <span
+                        style="color:white; font-weight:800; font-size:16px; margin-top:10px; text-align:center; padding:0 15px;">Atomic
+                        Habits</span>
+                </div>
+                <div class="book-details">
+                    <span class="book-tag">Science</span>
+                    <h3 class="book-name">Atomic Habits</h3>
+                    <p class="book-writer">by James Clear</p>
+                    <div class="star-rating">
+                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                            class="star">★</span><span class="star">★</span>
+                        <span class="rating-text">5.0/5</span>
+                    </div>
+                    <p class="book-info">Small habits, big results. A guide to building good habits and breaking bad
+                        ones.</p>
+                    <div class="book-bottom">
+                        <span class="price">Rs. 449</span>
+                        <span id="stock-2" class="stock-info">Stock: 22 left</span>
+                    </div>
+                    <button id="btn-2" class="add-btn" onclick="addToCart(2)">+ Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 3 -->
+            <div class="book-card animate-on-scroll" data-category="History">
+                <div class="book-img"
+                    style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); display:flex; align-items:center; justify-content:center; flex-direction:column;">
+                    <span style="font-size:48px;">🕰️</span>
+                    <span
+                        style="color:white; font-weight:800; font-size:16px; margin-top:10px; text-align:center; padding:0 15px;">A
+                        Brief History of Time</span>
+                </div>
+                <div class="book-details">
+                    <span class="book-tag">History</span>
+                    <h3 class="book-name">A Brief History of Time</h3>
+                    <p class="book-writer">by Stephen Hawking</p>
+                    <div class="star-rating">
+                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                            class="star">★</span><span class="star-empty">★</span>
+                        <span class="rating-text">4.0/5</span>
+                    </div>
+                    <p class="book-info">From Big Bang to black holes - Hawking explains the universe in simple
+                        language.</p>
+                    <div class="book-bottom">
+                        <span class="price">Rs. 349</span>
+                        <span id="stock-3" class="stock-info low-stock">Stock: 8 left!</span>
+                    </div>
+                    <button id="btn-3" class="add-btn" onclick="addToCart(3)">+ Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 4 -->
+            <div class="book-card animate-on-scroll" data-category="Technology">
+                <div class="book-img"
+                    style="background: linear-gradient(135deg, #0f172a 0%, #334155 100%); display:flex; align-items:center; justify-content:center; flex-direction:column;">
+                    <span style="font-size:48px;">💻</span>
+                    <span
+                        style="color:white; font-weight:800; font-size:16px; margin-top:10px; text-align:center; padding:0 15px;">Clean
+                        Code</span>
+                </div>
+                <div class="book-details">
+                    <span class="book-tag">Technology</span>
+                    <h3 class="book-name">Clean Code</h3>
+                    <p class="book-writer">by Robert C. Martin</p>
+                    <div class="star-rating">
+                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                            class="star">★</span><span class="star-half">★</span>
+                        <span class="rating-text">4.5/5</span>
+                    </div>
+                    <p class="book-info">Learn how to write code that is readable, maintainable and professional.</p>
+                    <div class="book-bottom">
+                        <span class="price">Rs. 599</span>
+                        <span id="stock-4" class="stock-info low-stock">Stock: 5 left!</span>
+                    </div>
+                    <button id="btn-4" class="add-btn" onclick="addToCart(4)">+ Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 5 -->
+            <div class="book-card animate-on-scroll" data-category="Fiction">
+                <div class="book-img"
+                    style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); display:flex; align-items:center; justify-content:center; flex-direction:column;">
+                    <span style="font-size:48px;">👁️</span>
+                    <span
+                        style="color:white; font-weight:800; font-size:16px; margin-top:10px; text-align:center; padding:0 15px;">1984</span>
+                </div>
+                <div class="book-details">
+                    <span class="book-tag">Fiction</span>
+                    <h3 class="book-name">1984</h3>
+                    <p class="book-writer">by George Orwell</p>
+                    <div class="star-rating">
+                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                            class="star">★</span><span class="star">★</span>
+                        <span class="rating-text">4.8/5</span>
+                    </div>
+                    <p class="book-info">A classic dystopian novel about government control and the fight for freedom.
+                    </p>
+                    <div class="book-bottom">
+                        <span class="price">Rs. 299</span>
+                        <span id="stock-5" class="stock-info">Stock: 30 left</span>
+                    </div>
+                    <button id="btn-5" class="add-btn" onclick="addToCart(5)">+ Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 6 -->
+            <div class="book-card animate-on-scroll" data-category="Self Help">
+                <div class="book-img"
+                    style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); display:flex; align-items:center; justify-content:center; flex-direction:column;">
+                    <span style="font-size:48px;">🧘</span>
+                    <span
+                        style="color:white; font-weight:800; font-size:16px; margin-top:10px; text-align:center; padding:0 15px;">The
+                        Power of Now</span>
+                </div>
+                <div class="book-details">
+                    <span class="book-tag">Self Help</span>
+                    <h3 class="book-name">The Power of Now</h3>
+                    <p class="book-writer">by Eckhart Tolle</p>
+                    <div class="star-rating">
+                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                            class="star">★</span><span class="star-half">★</span>
+                        <span class="rating-text">4.5/5</span>
+                    </div>
+                    <p class="book-info">A spiritual guide to living in the present moment and finding inner peace.</p>
+                    <div class="book-bottom">
+                        <span class="price">Rs. 379</span>
+                        <span id="stock-6" class="stock-info">Stock: 18 left</span>
+                    </div>
+                    <button id="btn-6" class="add-btn" onclick="addToCart(6)">+ Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 7 -->
+            <div class="book-card animate-on-scroll" data-category="Self Help">
+                <div class="book-img"
+                    style="background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%); display:flex; align-items:center; justify-content:center; flex-direction:column;">
+                    <span style="font-size:48px;">🙏</span>
+                    <span
+                        style="color:white; font-weight:800; font-size:16px; margin-top:10px; text-align:center; padding:0 15px; text-shadow:0 2px 4px rgba(0,0,0,0.2);">Bhagavad
+                        Gita</span>
+                </div>
+                <div class="book-details">
+                    <span class="book-tag">Self Help</span>
+                    <h3 class="book-name">Bhagavad Gita</h3>
+                    <p class="book-writer">by Ved Vyasa</p>
+                    <div class="star-rating">
+                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                            class="star">★</span><span class="star">★</span>
+                        <span class="rating-text">5.0/5</span>
+                    </div>
+                    <p class="book-info">The timeless spiritual classic on duty, life, and the path to inner peace and
+                        wisdom.</p>
+                    <div class="book-bottom">
+                        <span class="price">Rs. 199</span>
+                        <span id="stock-7" class="stock-info">Stock: 25 left</span>
+                    </div>
+                    <button id="btn-7" class="add-btn" onclick="addToCart(7)">+ Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 8 -->
+            <div class="book-card animate-on-scroll" data-category="Self Help">
+                <div class="book-img"
+                    style="background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); display:flex; align-items:center; justify-content:center; flex-direction:column;">
+                    <span style="font-size:48px;">💰</span>
+                    <span
+                        style="color:white; font-weight:800; font-size:16px; margin-top:10px; text-align:center; padding:0 15px;">Rich
+                        Dad Poor Dad</span>
+                </div>
+                <div class="book-details">
+                    <span class="book-tag">Self Help</span>
+                    <h3 class="book-name">Rich Dad Poor Dad</h3>
+                    <p class="book-writer">by Robert T. Kiyosaki</p>
+                    <div class="star-rating">
+                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                            class="star">★</span><span class="star-half">★</span>
+                        <span class="rating-text">4.6/5</span>
+                    </div>
+                    <p class="book-info">What the rich teach their kids about money that the poor and middle class do
+                        not!</p>
+                    <div class="book-bottom">
+                        <span class="price">Rs. 349</span>
+                        <span id="stock-8" class="stock-info">Stock: 20 left</span>
+                    </div>
+                    <button id="btn-8" class="add-btn" onclick="addToCart(8)">+ Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 9 -->
+            <div class="book-card animate-on-scroll" data-category="Fiction">
+                <div class="book-img"
+                    style="background: linear-gradient(135deg, #e65c00 0%, #F9D423 100%); display:flex; align-items:center; justify-content:center; flex-direction:column;">
+                    <span style="font-size:48px;">🏜️</span>
+                    <span
+                        style="color:white; font-weight:800; font-size:16px; margin-top:10px; text-align:center; padding:0 15px; text-shadow:0 2px 4px rgba(0,0,0,0.2);">Dune</span>
+                </div>
+                <div class="book-details">
+                    <span class="book-tag">Fiction</span>
+                    <h3 class="book-name">Dune</h3>
+                    <p class="book-writer">by Frank Herbert</p>
+                    <div class="star-rating">
+                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                            class="star">★</span><span class="star-half">★</span>
+                        <span class="rating-text">4.8/5</span>
+                    </div>
+                    <p class="book-info">A stunning masterpiece of science fiction that set the standard for epic
+                        world-building.</p>
+                    <div class="book-bottom">
+                        <span class="price">Rs. 499</span>
+                        <span id="stock-9" class="stock-info">Stock: 12 left</span>
+                    </div>
+                    <button id="btn-9" class="add-btn" onclick="addToCart(9)">+ Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 10 -->
+            <div class="book-card animate-on-scroll" data-category="Science">
+                <div class="book-img"
+                    style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); display:flex; align-items:center; justify-content:center; flex-direction:column;">
+                    <span style="font-size:48px;">🧬</span>
+                    <span
+                        style="color:white; font-weight:800; font-size:16px; margin-top:10px; text-align:center; padding:0 15px; text-shadow:0 2px 4px rgba(0,0,0,0.2);">Sapiens</span>
+                </div>
+                <div class="book-details">
+                    <span class="book-tag">Science</span>
+                    <h3 class="book-name">Sapiens</h3>
+                    <p class="book-writer">by Yuval Noah Harari</p>
+                    <div class="star-rating">
+                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                            class="star">★</span><span class="star-half">★</span>
+                        <span class="rating-text">4.7/5</span>
+                    </div>
+                    <p class="book-info">A brief history of humankind, exploring how our species succeeded in the battle
+                        for dominance.</p>
+                    <div class="book-bottom">
+                        <span class="price">Rs. 549</span>
+                        <span id="stock-10" class="stock-info">Stock: 15 left</span>
+                    </div>
+                    <button id="btn-10" class="add-btn" onclick="addToCart(10)">+ Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 11 -->
+            <div class="book-card animate-on-scroll" data-category="Technology">
+                <div class="book-img"
+                    style="background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%); display:flex; align-items:center; justify-content:center; flex-direction:column;">
+                    <span style="font-size:48px;">👨‍💻</span>
+                    <span
+                        style="color:white; font-weight:800; font-size:16px; margin-top:10px; text-align:center; padding:0 15px; text-shadow:0 2px 4px rgba(0,0,0,0.2);">The
+                        Pragmatic Programmer</span>
+                </div>
+                <div class="book-details">
+                    <span class="book-tag">Technology</span>
+                    <h3 class="book-name">The Pragmatic Programmer</h3>
+                    <p class="book-writer">by David Thomas</p>
+                    <div class="star-rating">
+                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                            class="star">★</span><span class="star-half">★</span>
+                        <span class="rating-text">4.9/5</span>
+                    </div>
+                    <p class="book-info">One of the most significant books in software engineering. A must-read for all
+                        coders.</p>
+                    <div class="book-bottom">
+                        <span class="price">Rs. 649</span>
+                        <span id="stock-11" class="stock-info">Stock: 7 left</span>
+                    </div>
+                    <button id="btn-11" class="add-btn" onclick="addToCart(11)">+ Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 12 -->
+            <div class="book-card animate-on-scroll" data-category="Self Help">
+                <div class="book-img"
+                    style="background: linear-gradient(135deg, #757F9A 0%, #D7DDE8 100%); display:flex; align-items:center; justify-content:center; flex-direction:column;">
+                    <span style="font-size:48px;">🏛️</span>
+                    <span
+                        style="color:white; font-weight:800; font-size:16px; margin-top:10px; text-align:center; padding:0 15px; text-shadow:0 2px 4px rgba(0,0,0,0.2);">Meditations</span>
+                </div>
+                <div class="book-details">
+                    <span class="book-tag">Self Help</span>
+                    <h3 class="book-name">Meditations</h3>
+                    <p class="book-writer">by Marcus Aurelius</p>
+                    <div class="star-rating">
+                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
+                            class="star">★</span><span class="star">★</span>
+                        <span class="rating-text">4.6/5</span>
+                    </div>
+                    <p class="book-info">The personal writings of the Roman Emperor Marcus Aurelius on Stoic philosophy.
+                    </p>
+                    <div class="book-bottom">
+                        <span class="price">Rs. 249</span>
+                        <span id="stock-12" class="stock-info">Stock: 10 left</span>
+                    </div>
+                    <button id="btn-12" class="add-btn" onclick="addToCart(12)">+ Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        <p id="noResultsMsg"
+            style="text-align: center; display: none; color: #e74c3c; margin-top: 20px; font-weight: bold;">No books
+            found matching your search!</p>
+    </div>
+
+    <div class="section" style="background-color: #f4f7f6;">
+        <h2 class="section-heading">Stock / Inventory Table</h2>
+        <br>
+        <div style="overflow-x: auto;">
+            <table class="inv-table">
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Book Name</th>
+                        <th>Author</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Remaining</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>The Midnight Library</td>
+                        <td>Matt Haig</td>
+                        <td><span class="tg tg-fiction">Fiction</span></td>
+                        <td>Rs.399</td>
+                        <td id="table-stock-1"><b>14</b></td>
+                        <td><span id="table-status-1" class="ts ts-ok">✔ Available</span></td>
+                    </tr>
+                    <tr class="alt-row">
+                        <td>2</td>
+                        <td>Atomic Habits</td>
+                        <td>James Clear</td>
+                        <td><span class="tg tg-sci">Science</span></td>
+                        <td>Rs.449</td>
+                        <td id="table-stock-2"><b>22</b></td>
+                        <td><span id="table-status-2" class="ts ts-ok">✔ Available</span></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>A Brief History of Time</td>
+                        <td>Stephen Hawking</td>
+                        <td><span class="tg tg-sci">Science</span></td>
+                        <td>Rs.349</td>
+                        <td id="table-stock-3"><b>8</b></td>
+                        <td><span id="table-status-3" class="ts ts-low">⚠ Low Stock</span></td>
+                    </tr>
+                    <tr class="alt-row">
+                        <td>4</td>
+                        <td>Clean Code</td>
+                        <td>Robert C. Martin</td>
+                        <td><span class="tg tg-tech">Technology</span></td>
+                        <td>Rs.599</td>
+                        <td id="table-stock-4"><b>5</b></td>
+                        <td><span id="table-status-4" class="ts ts-low">⚠ Low Stock</span></td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>1984</td>
+                        <td>George Orwell</td>
+                        <td><span class="tg tg-fiction">Fiction</span></td>
+                        <td>Rs.299</td>
+                        <td id="table-stock-5"><b>30</b></td>
+                        <td><span id="table-status-5" class="ts ts-ok">✔ Available</span></td>
+                    </tr>
+                    <tr class="alt-row">
+                        <td>6</td>
+                        <td>The Power of Now</td>
+                        <td>Eckhart Tolle</td>
+                        <td><span class="tg tg-self">Self Help</span></td>
+                        <td>Rs.379</td>
+                        <td id="table-stock-6"><b>18</b></td>
+                        <td><span id="table-status-6" class="ts ts-ok">✔ Available</span></td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Bhagavad Gita</td>
+                        <td>Ved Vyasa</td>
+                        <td><span class="tg tg-self">Self Help</span></td>
+                        <td>Rs.199</td>
+                        <td id="table-stock-7"><b>25</b></td>
+                        <td><span id="table-status-7" class="ts ts-ok">✔ Available</span></td>
+                    </tr>
+                    <tr class="alt-row">
+                        <td>8</td>
+                        <td>Rich Dad Poor Dad</td>
+                        <td>Robert T. Kiyosaki</td>
+                        <td><span class="tg tg-self">Self Help</span></td>
+                        <td>Rs.349</td>
+                        <td id="table-stock-8"><b>20</b></td>
+                        <td><span id="table-status-8" class="ts ts-ok">✔ Available</span></td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>Dune</td>
+                        <td>Frank Herbert</td>
+                        <td><span class="tg tg-fiction">Fiction</span></td>
+                        <td>Rs.499</td>
+                        <td id="table-stock-9"><b>12</b></td>
+                        <td><span id="table-status-9" class="ts ts-ok">✔ Available</span></td>
+                    </tr>
+                    <tr class="alt-row">
+                        <td>10</td>
+                        <td>Sapiens</td>
+                        <td>Yuval Noah Harari</td>
+                        <td><span class="tg tg-sci">Science</span></td>
+                        <td>Rs.549</td>
+                        <td id="table-stock-10"><b>15</b></td>
+                        <td><span id="table-status-10" class="ts ts-ok">✔ Available</span></td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td>The Pragmatic Programmer</td>
+                        <td>David Thomas</td>
+                        <td><span class="tg tg-tech">Technology</span></td>
+                        <td>Rs.649</td>
+                        <td id="table-stock-11"><b>7</b></td>
+                        <td><span id="table-status-11" class="ts ts-ok">✔ Available</span></td>
+                    </tr>
+                    <tr class="alt-row">
+                        <td>12</td>
+                        <td>Meditations</td>
+                        <td>Marcus Aurelius</td>
+                        <td><span class="tg tg-self">Self Help</span></td>
+                        <td>Rs.249</td>
+                        <td id="table-stock-12"><b>10</b></td>
+                        <td><span id="table-status-12" class="ts ts-ok">✔ Available</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <br>
+    </div>
+
+    <div class="newsletter-box">
+        <h2>📬 Subscribe to our Newsletter</h2>
+        <p>Get updates about new books, discounts and offers directly in your inbox!</p>
+        <br>
+        <div class="nl-form">
+            <input type="email" placeholder="Enter your email here..." class="nl-input" />
+            <button class="nl-btn" onclick="alert('Subscribed successfully!')">Subscribe</button>
+        </div>
+    </div>
+
+    <div class="section" id="contact">
+        <h2 class="section-heading">Contact Us</h2>
+        <br>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Our Details</h2>
+                <br>
+                <ul>
+                    <li>
+                        <p>📍 123 Book Street, New Delhi - 110001</p>
+                    </li><br>
+                    <li>
+                        <p>📞 +91 98765 43210</p>
+                    </li><br>
+                    <li>
+                        <p>✉️ hello@pageturn.in</p>
+                    </li><br>
+                    <li>
+                        <p>🕐 Mon-Sat: 9AM to 8PM</p>
+                    </li><br>
+                    <li>
+                        <p>🚚 Delivery available all over India</p>
+                    </li>
+                </ul>
+            </div>
+            <div class="contact-form">
+                <h2>Send us a Message</h2>
+                <br>
+
+                <form onsubmit="event.preventDefault(); validateForm();">
+                    <input type="text" id="contactName" placeholder="Your Name" class="form-input" />
+                    <input type="text" id="contactEmail" placeholder="Your Email" class="form-input" />
+                    <input type="text" id="contactSubject" placeholder="Subject" class="form-input" />
+                    <textarea id="contactMsg" placeholder="Write your message here" class="form-textarea"
+                        rows="5"></textarea>
+                    <button type="submit" class="hero-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-columns">
+            <div class="footer-col">
+                <h3>📚 PageTurn</h3>
+                <p>Your one stop shop for all kinds of books. We love books and we think you will too!</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#books">Books</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="#books" onclick="filterBooks('Fiction')">Fiction</a></li>
+                    <li><a href="#books" onclick="filterBooks('Science')">Science</a></li>
+                    <li><a href="#books" onclick="filterBooks('Technology')">Technology</a></li>
+                    <li><a href="#books" onclick="filterBooks('History')">History</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Help</h4>
+                <ul>
+                    <li><a href="reviews.html">FAQs</a></li>
+                    <li><a href="policies.html#returns">Returns</a></li>
+                    <li><a href="policies.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr style="border-color: #444; margin: 20px 0;">
+        <p style="text-align:center; color:#888; font-size:13px;">© 2026 PageTurn. All rights reserved. Made with ❤️ by
+            The Syntax Squad</p>
+    </div>
+
+    <script>
+
+        let books = [
+            { id: 1, name: "The Midnight Library", price: 399, stock: 14 },
+            { id: 2, name: "Atomic Habits", price: 449, stock: 22 },
+            { id: 3, name: "A Brief History of Time", price: 349, stock: 8 },
+            { id: 4, name: "Clean Code", price: 599, stock: 5 },
+            { id: 5, name: "1984", price: 299, stock: 30 },
+            { id: 6, name: "The Power of Now", price: 379, stock: 18 },
+            { id: 7, name: "Bhagavad Gita", price: 199, stock: 25 },
+            { id: 8, name: "Rich Dad Poor Dad", price: 349, stock: 20 },
+            { id: 9, name: "Dune", price: 499, stock: 12 },
+            { id: 10, name: "Sapiens", price: 549, stock: 15 },
+            { id: 11, name: "The Pragmatic Programmer", price: 649, stock: 7 },
+            { id: 12, name: "Meditations", price: 249, stock: 10 }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('pageturn_cart')) || [];
+        updateCartCount();
+
+        function addToCart(bookId) {
+
+            if (sessionStorage.getItem('loggedIn') !== 'true') {
+                alert("Please log in first to add books to your cart.");
+                window.location.href = 'login.html';
+                return;
+            }
+
+            let book = books.find(b => b.id === bookId);
+
+            if (book.stock <= 0) {
+                alert("Sorry, " + book.name + " is OUT OF STOCK!");
+                return;
+            }
+
+            book.stock = book.stock - 1;
+
+            document.getElementById('stock-' + bookId).innerText = "Stock: " + book.stock + " left";
+            document.getElementById('table-stock-' + bookId).innerHTML = "<b>" + book.stock + "</b>";
+
+            if (book.stock === 0) {
+                document.getElementById('stock-' + bookId).innerText = "OUT OF STOCK";
+                document.getElementById('stock-' + bookId).style.color = "red";
+                document.getElementById('btn-' + bookId).disabled = true;
+                document.getElementById('btn-' + bookId).style.backgroundColor = "gray";
+
+                document.getElementById('table-status-' + bookId).innerText = "✖ Out of Stock";
+                document.getElementById('table-status-' + bookId).className = "ts ts-out";
+            } else if (book.stock <= 5) {
+                document.getElementById('stock-' + bookId).style.color = "orange";
+                document.getElementById('table-status-' + bookId).innerText = "⚠ Low Stock";
+                document.getElementById('table-status-' + bookId).className = "ts ts-low";
+            }
+
+            let existingItem = cart.find(item => item.id === bookId);
+            if (existingItem) {
+                existingItem.quantity = existingItem.quantity + 1; // If already in cart, increase quantity
+            } else {
+                cart.push({ id: book.id, name: book.name, price: book.price, quantity: 1 }); // If new, add to cart
+            }
+
+            localStorage.setItem('pageturn_cart', JSON.stringify(cart));
+
+            updateCartCount();
+            showToast("<b>" + book.name + "</b> added to cart!");
+        }
+
+        function showToast(message) {
+            let container = document.getElementById('toast-container');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'toast-container';
+                container.className = 'toast-container';
+                document.body.appendChild(container);
+            }
+
+            let toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = '<div class="toast-icon">✅</div><div class="toast-msg">' + message + '<span>View in Cart</span></div>';
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('toast-exit');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        function updateCartCount() {
+            let totalItems = 0;
+            for (let i = 0; i < cart.length; i++) {
+                totalItems = totalItems + cart[i].quantity;
+            }
+            document.getElementById('cartCount').innerText = "(" + totalItems + ")";
+        }
+
+        function searchBooks() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let bookCards = document.getElementsByClassName('book-card');
+            let foundAny = false;
+
+            for (let i = 0; i < bookCards.length; i++) {
+                let card = bookCards[i];
+                let title = card.getElementsByClassName('book-name')[0].innerText.toLowerCase();
+
+
+                if (title.includes(input)) {
+                    card.style.display = "block";
+                    foundAny = true;
+                } else {
+                    card.style.display = "none";
+                }
+            }
+
+            if (foundAny == false) {
+                document.getElementById('noResultsMsg').style.display = "block";
+            } else {
+                document.getElementById('noResultsMsg').style.display = "none";
+            }
+        }
+
+        function filterBooks(categoryName, clickedBtn) {
+            let bookCards = document.getElementsByClassName('book-card');
+
+            for (let i = 0; i < bookCards.length; i++) {
+                let card = bookCards[i];
+                let cardCategory = card.getAttribute('data-category');
+
+                if (categoryName === 'All') {
+                    card.style.display = "block";
+                } else if (cardCategory === categoryName) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            }
+            if (clickedBtn) {
+                let allBtns = document.getElementsByClassName('filter-btn');
+                for (let j = 0; j < allBtns.length; j++) {
+                    allBtns[j].classList.remove('active-filter');
+                }
+                clickedBtn.classList.add('active-filter');
+            } else {
+               
+                let allBtns = document.getElementsByClassName('filter-btn');
+                for (let j = 0; j < allBtns.length; j++) {
+                    allBtns[j].classList.remove('active-filter');
+                    if (allBtns[j].innerText === categoryName) {
+                        allBtns[j].classList.add('active-filter');
+                    }
+                }
+            }
+            document.getElementById('searchInput').value = "";
+            document.getElementById('noResultsMsg').style.display = "none";
+        }
+
+        //  login form - pranav //
+        function validateForm() {
+            let name = document.getElementById('contactName').value;
+            let email = document.getElementById('contactEmail').value;
+            let msg = document.getElementById('contactMsg').value;
+
+            if (name === "" || email === "" || msg === "") {
+                alert("Error: Please fill in all the required fields before sending!");
+                return;
+            }
+
+            if (!email.includes('@') || !email.includes('.')) {
+                alert("Error: Please enter a valid email address!");
+                return;
+            }
+
+            alert("Success! Thank you " + name + ", your message has been sent to our team.");
+
+            document.getElementById('contactName').value = "";
+            document.getElementById('contactEmail').value = "";
+            document.getElementById('contactSubject').value = "";
+            document.getElementById('contactMsg').value = "";
+        }
+
+        //    login - lakshit //
+        function checkLoginState() {
+            let loginBtn = document.getElementById('loginBtn');
+            if (sessionStorage.getItem('loggedIn') === 'true') {
+                let username = sessionStorage.getItem('user');
+                loginBtn.href = '#';
+                loginBtn.innerHTML = '👤 ' + username;
+                loginBtn.onclick = function (e) {
+                    e.preventDefault();
+                    let dropdown = document.getElementById('profileDropdown');
+                    if (dropdown.style.display === 'block') {
+                        dropdown.style.display = 'none';
+                    } else {
+                        dropdown.style.display = 'block';
+                    }
+                };
+
+                if (!document.getElementById('profileDropdown')) {
+                    let dropdown = document.createElement('div');
+                    dropdown.id = 'profileDropdown';
+                    dropdown.style.cssText = 'display:none; position:absolute; top:60px; right:0; background:white; border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,0.12); padding:20px; min-width:220px; z-index:1000; text-align:left; animation:fadeInUp 0.3s ease-out;';
+                    dropdown.innerHTML = '<p style="font-size:14px; color:#64748b; margin-bottom:8px; font-weight:600;">Signed in as</p>'
+                        + '<p style="font-size:18px; font-weight:800; color:#0f172a; margin-bottom:16px;">👤 ' + username + '</p>'
+                        + '<hr style="border:0; height:1px; background:#f1f5f9; margin-bottom:12px;">'
+                        + '<a href="cart.html" style="display:block; padding:10px 12px; color:#475569; font-size:14px; font-weight:600; border-radius:8px; transition:all 0.2s ease; margin-bottom:4px;" onmouseover="this.style.backgroundColor=\'#f1f5f9\'; this.style.color=\'#3b82f6\';" onmouseout="this.style.backgroundColor=\'transparent\'; this.style.color=\'#475569\';">🛒 My Cart</a>'
+                        + '<a href="#" onclick="logoutUser(); return false;" style="display:block; padding:10px 12px; color:#dc2626; font-size:14px; font-weight:600; border-radius:8px; transition:all 0.2s ease;" onmouseover="this.style.backgroundColor=\'#fef2f2\';" onmouseout="this.style.backgroundColor=\'transparent\';">🚪 Log Out</a>';
+                    loginBtn.parentElement.style.position = 'relative';
+                    loginBtn.parentElement.appendChild(dropdown);
+
+                    document.addEventListener('click', function (e) {
+                        if (!loginBtn.contains(e.target) && !dropdown.contains(e.target)) {
+                            dropdown.style.display = 'none';
+                        }
+                    });
+                }
+            }
+        }
+
+        function logoutUser() {
+            sessionStorage.removeItem('loggedIn');
+            sessionStorage.removeItem('user');
+            window.location.reload();
+        }
+
+        checkLoginState();
+    </script>
+</body>
+
+</html>

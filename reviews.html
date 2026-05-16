@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" href="book-icon.png" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Reviews - PageTurn</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .reviews-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            transition: transform 0.3s ease;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .reviewer-photo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            font-weight: 700;
+        }
+
+        .reviewer-details h4 {
+            color: #0f172a;
+            font-size: 16px;
+            margin-bottom: 2px;
+        }
+
+        .reviewer-details p {
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .review-book {
+            font-size: 13px;
+            color: #3b82f6;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: inline-block;
+            background: #eff6ff;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .review-text {
+            color: #475569;
+            font-size: 15px;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .review-stars {
+            color: #fbbf24;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .hidden-review {
+            display: none;
+        }
+
+        .show-more-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .show-more-btn {
+            background-color: #0f172a;
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.2);
+            font-family: inherit;
+        }
+
+        .show-more-btn:hover {
+            background-color: #3b82f6;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <a href="index.html">
+            <h1 class="logo">📚 PageTurn</h1>
+        </a>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#categories">Categories</a></li>
+            <li><a href="index.html#books">Books</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="cart-area">
+            <a href="cart.html">🛒 Cart</a>
+            <a href="login.html" class="login-link" id="loginBtn">👤 Login</a>
+        </div>
+    </div>
+
+    <!-- Reviews Header -->
+    <div class="section" style="padding-top: 120px; padding-bottom: 40px; text-align: center; background: #f8fafc;">
+        <h2 class="section-heading">What Our Readers Say</h2>
+        <p style="color: #64748b; font-size: 16px; margin-top: 15px;">Real reviews from verified PageTurn customers.</p>
+    </div>
+
+    <!-- Reviews Grid -->
+    <div class="section" style="padding-top: 20px;">
+        <div class="reviews-container">
+
+            <!-- Review 1 -->
+            <div class="review-card" style="animation-delay: 0.1s;">
+                <div class="reviewer-info">
+                    <div class="reviewer-photo" style="background: linear-gradient(135deg, #f093fb, #f5576c);">👩🏼
+                    </div>
+                    <div class="reviewer-details">
+                        <h4>Lakshit</h4>
+                        <p>Verified Buyer</p>
+                    </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-book">📖 The Midnight Library</div>
+                <p class="review-text">"Absolutely loved this book! The quality of the paperback was perfect, and
+                    delivery was incredibly fast. I couldn't put it down once I started reading."</p>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="review-card" style="animation-delay: 0.2s;">
+                <div class="reviewer-info">
+                    <div class="reviewer-photo" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">👨🏻‍💻
+                    </div>
+                    <div class="reviewer-details">
+                        <h4>Pankaj</h4>
+                        <p>Verified Buyer</p>
+                    </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-book">💻 Clean Code</div>
+                <p class="review-text">"A must-read for any software developer. The condition of the book was pristine,
+                    and PageTurn's packaging made sure there were no bent corners."</p>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="review-card" style="animation-delay: 0.3s;">
+                <div class="reviewer-info">
+                    <div class="reviewer-photo" style="background: linear-gradient(135deg, #a18cd1, #fbc2eb);">👩🏽‍💼
+                    </div>
+                    <div class="reviewer-details">
+                        <h4>Prnav</h4>
+                        <p>Verified Buyer</p>
+                    </div>
+                </div>
+                <div class="review-stars">★★★★☆</div>
+                <div class="review-book">⚛️ Atomic Habits</div>
+                <p class="review-text">"This book completely changed my morning routine. I love how actionable the
+                    advice is. Giving 4 stars only because the courier was a day late."</p>
+            </div>
+
+            <!-- Review 4 -->
+            <div class="review-card" style="animation-delay: 0.4s;">
+                <div class="reviewer-info">
+                    <div class="reviewer-photo" style="background: linear-gradient(135deg, #f7971e, #ffd200);">👨🏾
+                    </div>
+                    <div class="reviewer-details">
+                        <h4>Angel</h4>
+                        <p>Verified Buyer</p>
+                    </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-book">🙏 Bhagavad Gita</div>
+                <p class="review-text">"Beautiful edition of a timeless classic. The print quality is very readable and
+                    the translation is excellent. I'm so happy I ordered from PageTurn."</p>
+            </div>
+
+            <!-- Review 5 -->
+            <div class="review-card" style="animation-delay: 0.5s;">
+                <div class="reviewer-info">
+                    <div class="reviewer-photo" style="background: linear-gradient(135deg, #6a11cb, #2575fc);">👨🏼‍🏫
+                    </div>
+                    <div class="reviewer-details">
+                        <h4>Navroz</h4>
+                        <p>Verified Buyer</p>
+                    </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-book">🕰️ A Brief History of Time</div>
+                <p class="review-text">"Mind-bending concepts explained brilliantly. The book arrived in great shape.
+                    I'll definitely be buying my science books from here from now on!"</p>
+            </div>
+
+            <!-- Review 6 -->
+            <div class="review-card" style="animation-delay: 0.6s;">
+                <div class="reviewer-info">
+                    <div class="reviewer-photo" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">👩🏻‍🎓
+                    </div>
+                    <div class="reviewer-details">
+                        <h4>Noor</h4>
+                        <p>Verified Buyer</p>
+                    </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-book">👁️ 1984</div>
+                <p class="review-text">"A chilling and brilliant classic. PageTurn offered it at the best price I could
+                    find online. Very smooth checkout experience!"</p>
+            </div>
+
+            <!-- Review 7  -->
+            <div class="review-card hidden-review">
+                <div class="reviewer-info">
+                    <div class="reviewer-photo" style="background: linear-gradient(135deg, #11998e, #38ef7d);">👨🏽‍🎨</div>
+                    <div class="reviewer-details">
+                        <h4>Sarthak</h4>
+                        <p>Verified Buyer</p>
+                    </div>
+                </div>
+                <div class="review-stars">★★★★☆</div>
+                <div class="review-book">📘 Rich Dad Poor Dad</div>
+                <p class="review-text">"Great financial advice presented in a very simple way. Delivery was on point, and the book arrived perfectly packaged."</p>
+            </div>
+
+            <!-- Review 8  -->
+            <div class="review-card hidden-review">
+                <div class="reviewer-info">
+                    <div class="reviewer-photo" style="background: linear-gradient(135deg, #ff9a9e, #fecfef);">👩🏽‍⚕️</div>
+                    <div class="reviewer-details">
+                        <h4>Ramu</h4>
+                        <p>Verified Buyer</p>
+                    </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-book">✨ The Power of Now</div>
+                <p class="review-text">"Such a transformative read! Buying from PageTurn was a breeze, and I loved the little bookmark they included with my order."</p>
+            </div>
+
+            <!-- Review 9  -->
+            <div class="review-card hidden-review">
+                <div class="reviewer-info">
+                    <div class="reviewer-photo" style="background: linear-gradient(135deg, #0ba360, #3cba92);">👨🏻‍💼</div>
+                    <div class="reviewer-details">
+                        <h4>Mukul</h4>
+                        <p>Verified Buyer</p>
+                    </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-book">⚛️ Atomic Habits</div>
+                <p class="review-text">"Bought this as a gift for a friend. They loved it! Super fast delivery and the UI of this store is just amazing to navigate."</p>
+            </div>
+
+            <!-- Review 10  -->
+            <div class="review-card hidden-review">
+                <div class="reviewer-info">
+                    <div class="reviewer-photo" style="background: linear-gradient(135deg, #f093fb, #f5576c);">👨🏻</div>
+                    <div class="reviewer-details">
+                        <h4>Aarav</h4>
+                        <p>Verified Buyer</p>
+                    </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-book">🕰️ A Brief History of Time</div>
+                <p class="review-text">"The pages are crisp and the cover art is beautiful. Highly recommend buying from PageTurn for the best quality."</p>
+            </div>
+
+            <!-- Review 11 -->
+            <div class="review-card hidden-review">
+                <div class="reviewer-info">
+                    <div class="reviewer-photo" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">👩🏽‍🎓</div>
+                    <div class="reviewer-details">
+                        <h4>Sneha</h4>
+                        <p>Verified Buyer</p>
+                    </div>
+                </div>
+                <div class="review-stars">★★★★☆</div>
+                <div class="review-book">📖 The Midnight Library</div>
+                <p class="review-text">"An amazing story! The book condition was fantastic. My only gripe is that I wish I had ordered more books at the same time."</p>
+            </div>
+
+            <!-- Review 12 -->
+            <div class="review-card hidden-review">
+                <div class="reviewer-info">
+                    <div class="reviewer-photo" style="background: linear-gradient(135deg, #a18cd1, #fbc2eb);">👨🏾‍💻</div>
+                    <div class="reviewer-details">
+                        <h4>Kabir</h4>
+                        <p>Verified Buyer</p>
+                    </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-book">💻 Clean Code</div>
+                <p class="review-text">"Essential reading for my career. Delivery was incredibly fast, arrived 2 days earlier than expected. Very satisfied!"</p>
+            </div>
+
+        </div>
+        <div class="show-more-container">
+            <button class="show-more-btn" id="showMoreBtn" onclick="toggleReviews()">Show More Reviews</button>
+        </div>
+    </div>
+
+    <div class="section footer" style="background-color: #0f172a; color: white;">
+        <hr style="border-color: #444; margin: 20px 0;">
+        <p style="text-align:center; color:#888; font-size:13px;">© 2026 PageTurn. All rights reserved. Made with ❤️ by
+            The Syntax Squad</p>
+    </div>
+
+    <script>
+        function checkLoginState() {
+            let loginBtn = document.getElementById('loginBtn');
+            if (sessionStorage.getItem('loggedIn') === 'true') {
+                let username = sessionStorage.getItem('user');
+                loginBtn.href = '#';
+                loginBtn.innerHTML = '👤 ' + username;
+                loginBtn.onclick = function (e) {
+                    e.preventDefault();
+                    let dropdown = document.getElementById('profileDropdown');
+                    if (dropdown.style.display === 'block') {
+                        dropdown.style.display = 'none';
+                    } else {
+                        dropdown.style.display = 'block';
+                    }
+                };
+
+                if (!document.getElementById('profileDropdown')) {
+                    let dropdown = document.createElement('div');
+                    dropdown.id = 'profileDropdown';
+                    dropdown.style.cssText = 'display:none; position:absolute; top:60px; right:0; background:white; border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,0.12); padding:20px; min-width:220px; z-index:1000; text-align:left; animation:fadeInUp 0.3s ease-out;';
+                    dropdown.innerHTML = '<p style="font-size:14px; color:#64748b; margin-bottom:8px; font-weight:600;">Signed in as</p>'
+                        + '<p style="font-size:18px; font-weight:800; color:#0f172a; margin-bottom:16px;">👤 ' + username + '</p>'
+                        + '<hr style="border:0; height:1px; background:#f1f5f9; margin-bottom:12px;">'
+                        + '<a href="index.html" style="display:block; padding:10px 12px; color:#475569; font-size:14px; font-weight:600; border-radius:8px; transition:all 0.2s ease; margin-bottom:4px;" onmouseover="this.style.backgroundColor=\'#f1f5f9\'; this.style.color=\'#3b82f6\';" onmouseout="this.style.backgroundColor=\'transparent\'; this.style.color=\'#475569\';">🏠 Home</a>'
+                        + '<a href="cart.html" style="display:block; padding:10px 12px; color:#475569; font-size:14px; font-weight:600; border-radius:8px; transition:all 0.2s ease; margin-bottom:4px;" onmouseover="this.style.backgroundColor=\'#f1f5f9\'; this.style.color=\'#3b82f6\';" onmouseout="this.style.backgroundColor=\'transparent\'; this.style.color=\'#475569\';">🛒 My Cart</a>'
+                        + '<a href="#" onclick="logoutUser(); return false;" style="display:block; padding:10px 12px; color:#dc2626; font-size:14px; font-weight:600; border-radius:8px; transition:all 0.2s ease;" onmouseover="this.style.backgroundColor=\'#fef2f2\';" onmouseout="this.style.backgroundColor=\'transparent\';">🚪 Log Out</a>';
+                    loginBtn.parentElement.style.position = 'relative';
+                    loginBtn.parentElement.appendChild(dropdown);
+
+                    document.addEventListener('click', function (e) {
+                        if (!loginBtn.contains(e.target) && !dropdown.contains(e.target)) {
+                            dropdown.style.display = 'none';
+                        }
+                    });
+                }
+            }
+        }
+
+        function logoutUser() {
+            sessionStorage.removeItem('loggedIn');
+            sessionStorage.removeItem('user');
+            window.location.reload();
+        }
+
+        function toggleReviews() {
+            let hiddenReviews = document.querySelectorAll('.hidden-review');
+            let btn = document.getElementById('showMoreBtn');
+            
+            if (hiddenReviews.length > 0 && hiddenReviews[0].style.display !== 'block') {
+                hiddenReviews.forEach(review => {
+                    review.style.display = 'block';
+                    review.style.animation = 'fadeInUp 0.5s ease-out';
+                });
+                btn.innerText = "Show Less";
+            } else {
+                hiddenReviews.forEach(review => {
+                    review.style.display = 'none';
+                });
+                btn.innerText = "Show More Reviews";
+                // Scroll back to top of reviews section
+                document.querySelector('.reviews-container').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', checkLoginState);
+    </script>
+</body>
+
+</html>

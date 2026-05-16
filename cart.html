@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - PageTurn</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Refined styles for the cart page to match the new premium theme */
+        .cart-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.02);
+            animation: fadeInUp 0.6s ease-out;
+        }
+        .login-box {
+            text-align: center;
+            padding: 50px 20px;
+        }
+        .login-box h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .login-box input {
+            display: block;
+            width: 100%;
+            max-width: 320px;
+            margin: 15px auto;
+            padding: 14px 20px;
+            border: 2px solid transparent;
+            background: #f8fafc;
+            border-radius: 30px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+        .login-box input:focus {
+            outline: none;
+            background: white;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        .login-btn {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+        .login-btn:hover { 
+            background-color: #2563eb; 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+        }
+        .cart-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 25px;
+        }
+        .cart-table th, .cart-table td {
+            padding: 18px 20px;
+            text-align: left;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .cart-table th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+        .cart-table th:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+        .cart-table th:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+        .total-box {
+            text-align: right;
+            margin-top: 30px;
+            font-size: 24px;
+            font-weight: 800;
+            color: #0f172a;
+            padding-top: 20px;
+            border-top: 2px solid #f1f5f9;
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+        }
+        .empty-cart h2 { color: #0f172a; font-weight: 800; margin-bottom: 10px; }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 25px;
+            color: #3b82f6;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        .back-link:hover { 
+            color: #2563eb;
+            transform: translateX(-5px); 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar copy -->
+    <div class="navbar">
+        <a href="index.html"><h1 class="logo">📚 PageTurn</h1></a>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#categories">Categories</a></li>
+            <li><a href="index.html#books">Books</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+        </ul>
+        <div class="cart-area">
+            <a href="cart.html">🛒 Cart</a>
+            <a href="login.html" class="login-link" id="loginBtn">👤 Login</a>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="cart-container">
+            <a href="index.html" class="back-link">← Back to Store</a>
+            
+   
+            <div id="loginSection" class="login-box">
+                <h2>Please Log In</h2>
+                <p style="color:#7f8c8d; margin: 15px 0;">You must log in to view your cart.</p>
+                <input type="text" id="username" placeholder="Enter Username">
+                <input type="password" id="password" placeholder="Enter Password">
+                <br>
+                <button class="login-btn" onclick="login()">Login</button>
+                <p id="loginError" style="color:red; margin-top:10px; display:none;">Invalid credentials. Try anything.</p>
+            </div>
+
+            <div id="cartSection" style="display: none;">
+                <h2>🛒 Your Shopping Cart</h2>
+                <div id="cartContent">
+                 
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+ 
+        let appliedCouponCode = '';
+        if(sessionStorage.getItem('loggedIn') === 'true') {
+            showCart();
+        }
+
+        function login() {
+            let user = document.getElementById('username').value;
+            let pass = document.getElementById('password').value;
+
+            let registeredUser = localStorage.getItem('registeredUser');
+            let registeredPassword = localStorage.getItem('registeredPassword');
+
+            if(user !== "" && pass !== "" && user === registeredUser && pass === registeredPassword) {
+                sessionStorage.setItem('loggedIn', 'true'); 
+                sessionStorage.setItem('user', user);
+                checkLoginState();
+                showCart();
+            } else {
+                document.getElementById('loginError').innerText = "Invalid credentials. Please sign up first.";
+                document.getElementById('loginError').style.display = 'block';
+            }
+        }
+
+        function showCart() {
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('cartSection').style.display = 'block';
+
+            let cart = JSON.parse(localStorage.getItem('pageturn_cart')) || [];
+            let cartContentDiv = document.getElementById('cartContent');
+
+            if(cart.length === 0) {
+                cartContentDiv.innerHTML = '<div class="empty-cart"><h2>Your cart is empty!</h2><p>Looks like you haven\'t added any books yet.</p></div>';
+                return;
+            }
+
+            let totalAmount = 0;
+            let tableHTML = `
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Book Name</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            for(let i = 0; i < cart.length; i++) {
+                let itemTotal = cart[i].price * cart[i].quantity;
+                totalAmount += itemTotal;
+                
+                tableHTML += `
+                    <tr>
+                        <td><b>${cart[i].name}</b></td>
+                        <td>Rs. ${cart[i].price}</td>
+                        <td>${cart[i].quantity}</td>
+                        <td>Rs. ${itemTotal}</td>
+                        <td>
+                            <button onclick="removeItem(${cart[i].id})" style="background:red; color:white; border:none; padding:5px 10px; border-radius:3px; cursor:pointer;">Remove</button>
+                        </td>
+                    </tr>
+                `;
+            }
+
+            let discountAmount = 0;
+            if (appliedCouponCode === 'WELCOME10') {
+                discountAmount = Math.floor(totalAmount * 0.1);
+            } else if (appliedCouponCode === 'READ50') {
+                discountAmount = 50;
+            }
+            if (discountAmount > totalAmount) discountAmount = totalAmount;
+            let finalAmount = totalAmount - discountAmount;
+
+            tableHTML += `
+                    </tbody>
+                </table>
+                <div style="margin-top: 25px; padding: 20px; background: #f8fafc; border-radius: 12px; border: 1px dashed #cbd5e1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;">
+                    <div style="flex: 1; min-width: 250px;">
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="couponInput" placeholder="Enter Coupon Code" value="${appliedCouponCode}" style="flex: 1; padding: 12px 15px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 15px; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#cbd5e1'">
+                            <button onclick="applyCoupon()" style="background:#3b82f6; color:white; border:none; padding:12px 20px; border-radius:8px; font-weight:700; cursor:pointer; transition: all 0.2s ease;" onmouseover="this.style.backgroundColor='#2563eb'" onmouseout="this.style.backgroundColor='#3b82f6'">Apply</button>
+                        </div>
+                        <div style="font-size: 13px; color: #64748b; margin-top: 10px;">
+                            Try these codes: <span style="background: #e2e8f0; padding: 3px 8px; border-radius: 4px; color: #0f172a; cursor: pointer; font-weight: 700; transition: background 0.2s;" onmouseover="this.style.backgroundColor='#cbd5e1'" onmouseout="this.style.backgroundColor='#e2e8f0'" onclick="document.getElementById('couponInput').value='WELCOME10'">WELCOME10</span> (10% off) or <span style="background: #e2e8f0; padding: 3px 8px; border-radius: 4px; color: #0f172a; cursor: pointer; font-weight: 700; transition: background 0.2s;" onmouseover="this.style.backgroundColor='#cbd5e1'" onmouseout="this.style.backgroundColor='#e2e8f0'" onclick="document.getElementById('couponInput').value='READ50'">READ50</span> (Flat Rs.50 off)
+                        </div>
+                    </div>
+                    <div class="total-box" style="margin-top: 0; padding-top: 0; border: none; text-align: right;">
+                        ${discountAmount > 0 ? `
+                        <div style="font-size: 15px; color: #64748b; margin-bottom: 5px; font-weight: 600;">Subtotal: Rs. ${totalAmount}</div>
+                        <div style="font-size: 15px; color: #10b981; margin-bottom: 10px; font-weight: 600;">Discount (${appliedCouponCode}): -Rs. ${discountAmount}</div>
+                        ` : ''}
+                        <div style="font-size: 24px;">Grand Total: <span style="color: #3b82f6;">Rs. ${finalAmount}</span></div>
+                    </div>
+                </div>
+                <div style="text-align: right; margin-top: 25px;">
+                    <button onclick="checkout()" style="background:#10b981; color:white; padding:14px 35px; border:none; border-radius:30px; font-size:16px; font-weight:700; cursor:pointer; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)';" onmouseout="this.style.transform='translateY(0)';">Checkout & Pay</button>
+                </div>
+            `;
+
+            cartContentDiv.innerHTML = tableHTML;
+        }
+
+        function removeItem(bookId) {
+            let cart = JSON.parse(localStorage.getItem('pageturn_cart')) || [];
+            cart = cart.filter(item => item.id !== bookId);
+            localStorage.setItem('pageturn_cart', JSON.stringify(cart));
+            showCart();
+        }
+
+        function checkout() {
+            alert("Order placed successfully! Thank You For Shopping!");
+            localStorage.removeItem('pageturn_cart'); 
+            appliedCouponCode = ''; 
+            showCart();
+        }
+
+        function applyCoupon() {
+            let input = document.getElementById('couponInput').value.trim().toUpperCase();
+            if (input === 'WELCOME10' || input === 'READ50') {
+                appliedCouponCode = input;
+                showCart();
+                alert("Coupon " + input + " applied successfully!");
+            } else if (input === '') {
+                appliedCouponCode = '';
+                showCart();
+            } else {
+                alert("Invalid coupon code. Please try 'WELCOME10' or 'READ50'.");
+            }
+        }
+
+        function checkLoginState() {
+            let loginBtn = document.getElementById('loginBtn');
+            if (sessionStorage.getItem('loggedIn') === 'true') {
+                let username = sessionStorage.getItem('user');
+                loginBtn.href = '#';
+                loginBtn.innerHTML = '👤 ' + username;
+                loginBtn.onclick = function(e) {
+                    e.preventDefault();
+                    let dropdown = document.getElementById('profileDropdown');
+                    if (dropdown.style.display === 'block') {
+                        dropdown.style.display = 'none';
+                    } else {
+                        dropdown.style.display = 'block';
+                    }
+                };
+
+                if (!document.getElementById('profileDropdown')) {
+                    let dropdown = document.createElement('div');
+                    dropdown.id = 'profileDropdown';
+                    dropdown.style.cssText = 'display:none; position:absolute; top:60px; right:0; background:white; border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,0.12); padding:20px; min-width:220px; z-index:1000; text-align:left; animation:fadeInUp 0.3s ease-out;';
+                    dropdown.innerHTML = '<p style="font-size:14px; color:#64748b; margin-bottom:8px; font-weight:600;">Signed in as</p>'
+                        + '<p style="font-size:18px; font-weight:800; color:#0f172a; margin-bottom:16px;">👤 ' + username + '</p>'
+                        + '<hr style="border:0; height:1px; background:#f1f5f9; margin-bottom:12px;">'
+                        + '<a href="index.html" style="display:block; padding:10px 12px; color:#475569; font-size:14px; font-weight:600; border-radius:8px; transition:all 0.2s ease; margin-bottom:4px;" onmouseover="this.style.backgroundColor=\'#f1f5f9\'; this.style.color=\'#3b82f6\';" onmouseout="this.style.backgroundColor=\'transparent\'; this.style.color=\'#475569\';">🏠 Home</a>'
+                        + '<a href="#" onclick="logoutUser(); return false;" style="display:block; padding:10px 12px; color:#dc2626; font-size:14px; font-weight:600; border-radius:8px; transition:all 0.2s ease;" onmouseover="this.style.backgroundColor=\'#fef2f2\';" onmouseout="this.style.backgroundColor=\'transparent\';">🚪 Log Out</a>';
+                    loginBtn.parentElement.style.position = 'relative';
+                    loginBtn.parentElement.appendChild(dropdown);
+
+                    document.addEventListener('click', function(e) {
+                        if (!loginBtn.contains(e.target) && !dropdown.contains(e.target)) {
+                            dropdown.style.display = 'none';
+                        }
+                    });
+                }
+            }
+        }
+
+        function logoutUser() {
+            sessionStorage.removeItem('loggedIn');
+            sessionStorage.removeItem('user');
+            window.location.reload();
+        }
+
+        checkLoginState();
+    </script>
+</body>
+</html>
